@@ -8,7 +8,7 @@ const CookiePolicy = () => {
     <div className="legal-container">
       <div className="legal-header">
         <h1>Cookie Policy</h1>
-        <p className="legal-updated">Last updated: April 8, 2026</p>
+        <p className="legal-updated">Last updated: November 10, 2026</p>
       </div>
 
       <div className="legal-content">
@@ -27,9 +27,12 @@ const CookiePolicy = () => {
             <li><strong>Authentication</strong> — to keep you logged in as you navigate the platform</li>
             <li><strong>Session management</strong> — to maintain your current session</li>
             <li><strong>Preferences</strong> — to remember settings like dark mode</li>
-            <li><strong>Analytics</strong> — to understand basic usage patterns (page views, interactions)</li>
           </ul>
           <p>We do not use cookies for advertising or tracking you across other websites.</p>
+          <p>
+            We count visits with Cloudflare Web Analytics. Cloudflare states that it does not use
+            cookies or local storage to track visitors, and does not collect visitors&apos; personal data.
+          </p>
         </section>
 
         <section className="legal-section">
@@ -37,7 +40,11 @@ const CookiePolicy = () => {
           <p>Some cookies may come from third-party services we use:</p>
           <ul>
             <li><strong>Firebase / Google</strong> — for authentication and session management</li>
-            <li><strong>Analytics tools</strong> — for understanding how the platform is used</li>
+            <li>
+              <strong>Cloudflare</strong> — delivers the site and protects it from abuse. It may set
+              short-lived security cookies (such as <code>__cf_bm</code>), which Cloudflare describes as
+              strictly necessary.
+            </li>
           </ul>
           <p>These services set their own cookies and have their own cookie policies.</p>
         </section>

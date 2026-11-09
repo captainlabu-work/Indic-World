@@ -8,7 +8,7 @@ const Privacy = () => {
     <div className="legal-container">
       <div className="legal-header">
         <h1>Privacy Policy</h1>
-        <p className="legal-updated">Last updated: April 8, 2026</p>
+        <p className="legal-updated">Last updated: November 10, 2026</p>
       </div>
 
       <div className="legal-content">
@@ -29,7 +29,13 @@ const Privacy = () => {
           <p>Stories, images, videos, captions, and any other content you publish on Indic.</p>
 
           <p><strong>Usage Data</strong></p>
-          <p>Basic information like pages you visit, how you interact with the platform, and general usage patterns. This helps us understand how Indic is being used.</p>
+          <p>
+            Basic, anonymous statistics such as which pages are visited, the website a visitor came from,
+            the visitor&apos;s country and how quickly pages load. This helps us understand how Indic is being
+            used. We collect these with Cloudflare Web Analytics. Cloudflare states that it does not collect
+            visitors&apos; personal data and does not use cookies or local storage to track visitors. We also
+            count how many times each story is viewed.
+          </p>
         </section>
 
         <section className="legal-section">
@@ -51,7 +57,7 @@ const Privacy = () => {
           <ul>
             <li>Firebase — for authentication, database, and file storage</li>
             <li>Google — if you use Google Sign-In</li>
-            <li>Basic analytics tools to understand usage patterns</li>
+            <li>Cloudflare — to deliver the website, store newer uploads, and count visits (Web Analytics)</li>
           </ul>
           <p>These services have their own privacy policies. We only share the minimum data needed for them to function.</p>
         </section>
