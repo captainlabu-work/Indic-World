@@ -14,8 +14,14 @@ Word (writing), Lens (photo essays) and Motion (films).
   - Firebase Storage for files uploaded before Nov 2026, and for profile photos.
 - **Uploads** go to Cloudflare R2 through the Worker in `worker/`, which checks the Firebase login
   and returns a presigned upload URL.
-- **Hosting** is on Vercel. Cloudflare provides DNS, proxies in front of Vercel, and runs the
-  Worker.
+- **Hosting** is moving from Vercel to a Cloudflare Worker with static assets (`wrangler.jsonc`,
+  Worker name `indic-world`), built by Workers Builds on push to `main`. See
+  `docs/CLOUDFLARE_HOSTING.md`. Cloudflare also provides DNS and runs the upload Worker.
+- **Response headers**, including the Content-Security-Policy, live in `public/_headers`. Any
+  new external domain the site loads from or talks to must be added to that CSP, or the browser
+  blocks it.
+- **Traffic stats** come from Cloudflare Web Analytics (dashboard setup). Firebase Analytics was
+  removed; don't add it back.
 
 ## Commands
 
@@ -81,7 +87,7 @@ npm run test:rules     # Firestore + Storage rules tests on the emulator (needs 
 ## Working agreements
 
 - **Ask the owner before anything that changes the live site.** That covers:
-  - pushing to `main` (Vercel deploys it);
+  - pushing to `main` (Cloudflare, and Vercel until it's removed, deploys it);
   - deploying rules, indexes or the Worker;
   - changing DNS, domains or dashboard settings;
   - deleting files from storage.

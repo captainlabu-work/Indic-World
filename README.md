@@ -19,8 +19,9 @@ Writers submit their work, an admin reviews it, and approved stories are publish
 | Database | Stories, users, public profiles, subscriptions, contact messages | Cloud Firestore |
 | Uploads | Story images, thumbnails and Motion videos | Cloudflare R2, via the upload Worker in `worker/` |
 | Older files | Files uploaded before Nov 2026, and profile photos | Firebase Storage |
-| Hosting | Builds and serves the site when `main` is pushed | Vercel (Cloudflare handles DNS and proxies in front) |
-| Traffic stats | Page views, sessions, devices | Firebase Analytics (Google Analytics 4) |
+| Hosting | Builds and serves the site when `main` is pushed | Cloudflare Workers with static assets (`wrangler.jsonc`). Moving from Vercel in Nov 2026; see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md) |
+| Security headers | HSTS, Content-Security-Policy, frame protection, caching | `public/_headers` |
+| Traffic stats | Page views, visitors, countries, referrers | Cloudflare Web Analytics (enabled in the Cloudflare dashboard) |
 
 There is **no backend server**. The browser talks to Firestore directly, so
 [`firestore.rules`](firestore.rules) and [`storage.rules`](storage.rules) are what protect the
@@ -64,7 +65,7 @@ Uploads don't work in emulator mode, because the R2 Worker only accepts real log
 
 | What | How | Notes |
 |---|---|---|
-| Website | Push to `main`; Vercel builds and publishes it | Environment variables are set in the Vercel dashboard |
+| Website | Push to `main`; Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy` | Build variables (`VITE_*`) are set in the Worker's build settings. Until the switch is finished, Vercel also deploys `main` |
 | Firestore rules | `firebase deploy --only firestore:rules --project indicteam1` | |
 | Firestore indexes | `firebase deploy --only firestore:indexes --project indicteam1` | Defined in `firestore.indexes.json` |
 | Storage rules | `firebase deploy --only storage --project indicteam1` | |
