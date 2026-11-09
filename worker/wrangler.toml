@@ -8,7 +8,7 @@ compatibility_flags = ["nodejs_compat"]
 R2_BUCKET_NAME = "indic-world-media"
 R2_PUBLIC_BASE = "https://media.indic.world"
 FIREBASE_PROJECT_ID = "indicteam1"
-ALLOWED_ORIGINS = "https://indic.world,https://www.indic.world,http://localhost:3000,http://localhost:5173,http://localhost:5174"
+ALLOWED_ORIGINS = "https://indic.world,https://www.indic.world,https://indic-world.indicworld.workers.dev,http://localhost:3000,http://localhost:5173,http://localhost:5174"
 
 # Secrets are set via: wrangler secret put <NAME>
 # Required secrets:
