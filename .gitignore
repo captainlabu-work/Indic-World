@@ -41,3 +41,6 @@ dist-ssr
 
 # Full-size original images: kept outside git (backed up separately), see assets-src/README.md
 assets-src/originals/
+
+# Wrangler local dev state (wrangler dev)
+.wrangler/

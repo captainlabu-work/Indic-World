@@ -1,0 +1,28 @@
+# Response headers for the site on Cloudflare (Workers static assets).
+# Applies to every file in dist/ and to the index.html served for app routes.
+#
+# Content-Security-Policy — what the browser may load, and from where:
+#   script  : the site itself, Google sign-in (apis.google.com), Cloudflare Web Analytics
+#   style   : the site, inline styles (React/editor), Google Fonts CSS
+#   font    : the site, Google Fonts files
+#   img     : any https image (story images, Google profile photos, R2, Firebase Storage), data/blob previews
+#   media   : videos on R2 (media.indic.world) and Firebase Storage, local blob previews
+#   connect : Firebase APIs (*.googleapis.com), the upload Worker, R2 uploads, Web Analytics
+#   frame   : the Firebase sign-in iframe and Google sign-in
+# Nobody may embed the site in a frame (frame-ancestors 'none' / X-Frame-Options).
+
+/*
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://apis.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://media.indic.world https://firebasestorage.googleapis.com; connect-src 'self' data: https://*.googleapis.com https://indic-r2-uploader.indicworld.workers.dev https://*.r2.cloudflarestorage.com https://cloudflareinsights.com; frame-src https://indicteam1.firebaseapp.com https://apis.google.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Build output with content hashes in the file name: safe to cache for a year
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Optimised site images (fixed names): cache for a week
+/images/*
+  Cache-Control: public, max-age=604800

@@ -1,0 +1,16 @@
+// Cloudflare Worker that serves the website: the static Vite build in dist/.
+// (The upload Worker is separate — see worker/wrangler.toml.)
+// Deploys run from Workers Builds on push to main; see docs/CLOUDFLARE_HOSTING.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "indic-world",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Paths that aren't files (e.g. /article/abc) get index.html, so React Router handles them
+    "not_found_handling": "single-page-application"
+  },
+  // Branch previews (Workers Builds > Branch control > Enable Preview Builds).
+  // Same settings as production, so nothing to override here.
+  "previews": {}
+}
