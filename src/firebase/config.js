@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
 import { getAuth, connectAuthEmulator } from "firebase/auth";
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import { getStorage, connectStorageEmulator } from "firebase/storage";
@@ -11,8 +10,7 @@ const firebaseConfig = {
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 // `npm run dev:emulator` loads .env.emulator, which points the app at the local
@@ -22,8 +20,8 @@ const useEmulators = import.meta.env.VITE_USE_FIREBASE_EMULATORS === 'true';
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Firebase services
-export const analytics = useEmulators ? null : getAnalytics(app);
+// Initialize Firebase services. (Traffic stats come from Cloudflare Web Analytics,
+// set up in the Cloudflare dashboard, not from Firebase Analytics.)
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
