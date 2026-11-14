@@ -17,6 +17,14 @@ Word (writing), Lens (photo essays) and Motion (films).
 - **Hosting** is moving from Vercel to a Cloudflare Worker with static assets (`wrangler.jsonc`,
   Worker name `indic-world`), built by Workers Builds on push to `main`. See
   `docs/CLOUDFLARE_HOSTING.md`. Cloudflare also provides DNS and runs the upload Worker.
+  - `site-worker/index.js` runs only for requests that match no file and aren't a browser page
+    load. It returns an uncached 404 for missing `/assets/*` files, and the app page for
+    everything else. Don't add `run_worker_first` casually: every request it covers counts
+    against the Workers request quota.
+  - The upload Worker's config must stay **`worker/wrangler.jsonc`**. Wrangler finds `.json` and
+    `.jsonc` configs in parent folders before a `wrangler.toml` in the current folder. A `.toml`
+    there would make `wrangler deploy` or `wrangler secret put` in `worker/` act on the site's
+    Worker.
 - **Response headers**, including the Content-Security-Policy, live in `public/_headers`. Any
   new external domain the site loads from or talks to must be added to that CSP, or the browser
   blocks it.
@@ -30,7 +38,7 @@ npm run dev            # dev server on :3000 against the LIVE Firebase project
 npm run dev:emulator   # dev server against local emulators (needs `npm run emulators` + `npm run seed:emulator`)
 npm run build          # production build -> dist/
 npm run lint           # must stay at 0 problems
-npm test               # Vitest unit tests (tests/unit): sanitizer, Worker limits
+npm test               # Vitest unit tests (tests/unit): sanitizer, upload Worker limits, site Worker
 npm run test:rules     # Firestore + Storage rules tests on the emulator (needs Java 21 + firebase CLI)
 ```
 

@@ -19,7 +19,7 @@ Writers submit their work, an admin reviews it, and approved stories are publish
 | Database | Stories, users, public profiles, subscriptions, contact messages | Cloud Firestore |
 | Uploads | Story images, thumbnails and Motion videos | Cloudflare R2, via the upload Worker in `worker/` |
 | Older files | Files uploaded before Nov 2026, and profile photos | Firebase Storage |
-| Hosting | Builds and serves the site when `main` is pushed | Cloudflare Workers with static assets (`wrangler.jsonc`). Moving from Vercel in Nov 2026; see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md) |
+| Hosting | Builds and serves the site when `main` is pushed | Cloudflare Workers with static assets (`wrangler.jsonc`, plus a tiny Worker in `site-worker/` that runs only for requests matching no file). Moving from Vercel in Nov 2026; see [docs/CLOUDFLARE_HOSTING.md](docs/CLOUDFLARE_HOSTING.md) |
 | Security headers | HSTS, Content-Security-Policy, frame protection, caching | `public/_headers` |
 | Traffic stats | Page views, visitors, countries, referrers | Cloudflare Web Analytics (enabled in the Cloudflare dashboard) |
 
@@ -56,7 +56,7 @@ Uploads don't work in emulator mode, because the R2 Worker only accepts real log
 
 | Command | What it checks |
 |---|---|
-| `npm test` | Story HTML sanitizer and the Worker's upload limits |
+| `npm test` | Story HTML sanitizer, the upload Worker's limits, and the site Worker |
 | `npm run test:rules` | Firestore and Storage security rules, against the emulators (needs Java 21) |
 | `npm run lint` | Code style (passes with no warnings) |
 | `npm run build` | Production build into `dist/` |
@@ -107,7 +107,8 @@ src/
   utils/          sanitizeHtml, articleBlocks (story layout), uploadLimits, formatters
 public/           files served as-is: logos, favicon, optimised images in public/images/
 assets-src/       how the optimised images were made (originals kept outside git); see assets-src/README.md
-worker/           Cloudflare Worker that issues R2 upload links
+worker/           Cloudflare Worker that issues R2 upload links (config: worker/wrangler.jsonc)
+site-worker/      tiny Worker for indic.world: an uncached 404 for missing build files
 scripts/          migrate-users.mjs (one-off migration), seed-emulator.mjs (test data)
 tests/            unit/ (Vitest) and rules/ (Firebase emulator)
 docs/             rollout guides

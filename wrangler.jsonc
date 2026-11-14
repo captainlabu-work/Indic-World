@@ -5,9 +5,14 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "indic-world",
   "compatibility_date": "2026-11-01",
+  // Runs only for requests that match no file and aren't a browser page load: it returns an
+  // uncached 404 for missing /assets/* files. See the comment in site-worker/index.js.
+  "main": "site-worker/index.js",
   "assets": {
     "directory": "./dist",
-    // Paths that aren't files (e.g. /article/abc) get index.html, so React Router handles them
+    "binding": "ASSETS",
+    // Browser page loads of paths that aren't files (e.g. /article/abc) get index.html,
+    // so React Router handles them
     "not_found_handling": "single-page-application"
   },
   // Branch previews (Workers Builds > Branch control > Enable Preview Builds).

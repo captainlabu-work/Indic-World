@@ -7,6 +7,9 @@ a DNS change inside your own Cloudflare account.
 **Already in the repository:**
 - `wrangler.jsonc` — serves `dist/` with a fallback to `index.html` for app routes, plus branch
   previews.
+- `site-worker/index.js` — a few lines that run only when a request matches no file and isn't a
+  browser page load. They give missing `/assets/*` files a real, uncached 404. Without them, a
+  stale script request would get the app page, cached for a year.
 - `.nvmrc` — Node 22.
 - `public/_headers` — HSTS, nosniff, frame protection, Content-Security-Policy, and caching.
 - Firebase Analytics has been removed; Cloudflare Web Analytics replaces it (step 1).
@@ -134,6 +137,10 @@ Firebase project.
   - the same `strict-transport-security: max-age=63072000` on both;
   - the new security headers on the workers.dev address;
   - no `x-vercel-id` on the workers.dev address.
+- [ ] **Missing build files get a real 404:**
+  ```bash
+  curl -sI https://indic-world.indicworld.workers.dev/assets/nope.js | grep -iE "^HTTP|cache-control"   # 404, no-store
+  ```
 
 ## 6. Switch indic.world to Cloudflare
 
@@ -191,11 +198,14 @@ Choose a quiet time. Each hostname takes about a minute.
 
 ## Later: per-story link previews
 
-Workers can run a small script on chosen paths only, while every other request stays a free
-static file. A future change can add `"main"` and
-`"assets": { "run_worker_first": ["/article/*", "/motion/*"] }` and use `HTMLRewriter` to put each
-story's title, description and image into the page's Open Graph tags. Only those page views count
-as Worker requests: 100,000 a day on the free plan.
+The site Worker (`site-worker/index.js`) can also run first on chosen paths, while every other
+request stays a free static file. A future change can add
+`"run_worker_first": ["/article/*", "/motion/*"]` under `"assets"`, and use `HTMLRewriter` to put
+each story's title, description and image into the page's Open Graph tags. Only those page views
+count as Worker requests: 100,000 a day on the free plan.
+
+Today the Worker runs only for requests that match no file and aren't a browser page load: stale
+build files, bots and link-preview fetchers. Those are a small share of traffic.
 
 ## Notes
 
