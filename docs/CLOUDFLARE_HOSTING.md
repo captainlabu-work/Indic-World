@@ -20,9 +20,10 @@ Do the steps in order. Steps 1–4 don't change what visitors see. Step 6 is the
 1. Cloudflare dashboard → **Analytics & Logs → Web Analytics → Add a site**.
 2. Choose **indic.world**. Because it's proxied, Cloudflare uses the **automatic setup** and adds
    its small beacon script to your pages. No code is needed.
-3. Check it's there:
+3. Check it's there. Cloudflare only adds the script when the request asks for a web page, so
+   the `Accept` header is needed; plain `curl` shows 0 even when it's working:
    ```bash
-   curl -s https://indic.world/ | grep -c cloudflareinsights   # expect 1
+   curl -s -H "Accept: text/html" https://indic.world/ | grep -c cloudflareinsights   # expect 1
    ```
 
 Doing this first means there's no gap in visitor stats once Firebase Analytics is gone.
@@ -148,7 +149,7 @@ Choose a quiet time. Each hostname takes about a minute.
    ```bash
    curl -sI https://indic.world/ | grep -iE "^HTTP|x-vercel-id|server"   # 200, server: cloudflare, no x-vercel-id
    curl -sI https://www.indic.world/some/page | grep -iE "^HTTP|location"   # 301 -> https://indic.world/some/page
-   curl -s https://indic.world/ | grep -c cloudflareinsights            # 1 (Web Analytics still injected)
+   curl -s -H "Accept: text/html" https://indic.world/ | grep -c cloudflareinsights   # 1 (Web Analytics still injected)
    ```
 6. **Run the step 5 checklist again** on https://indic.world, including Google sign-in and one
    upload.
