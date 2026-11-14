@@ -75,15 +75,17 @@ These let sign-in and uploads work on the test address. indic.world itself is al
 
 - **Firebase:** Authentication → Settings → **Authorized domains → Add domain**:
   `indic-world.indicworld.workers.dev`
-- **Upload Worker:** this branch already adds the address to `ALLOWED_ORIGINS`. Deploy it:
+- **Upload Worker:** `worker/wrangler.jsonc` already lists the address in `ALLOWED_ORIGINS`.
+  Deployed on 15 Nov 2026. To deploy it again:
   ```bash
   cd worker
   npx wrangler deploy
   ```
 - **R2 bucket:** R2 → `indic-world-media` → **Settings → CORS policy → Edit**. Add
   `https://indic-world.indicworld.workers.dev` to the existing `AllowedOrigins` and change nothing
-  else. To see the current rules: `npx wrangler r2 bucket cors list indic-world-media`. As of
-  Nov 2026 the complete policy, with the test address added, is:
+  else. Done on 15 Nov 2026 with `npx wrangler r2 bucket cors set`. To see the current rules:
+  `npx wrangler r2 bucket cors list indic-world-media`. The complete policy, with the test
+  address added, is:
   ```json
   [
     {
