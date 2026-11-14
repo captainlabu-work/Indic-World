@@ -37,8 +37,8 @@ reads `main`, so the config must be there first.
 
 ## 3. Create the Cloudflare Worker from GitHub
 
-1. **Create it.** Cloudflare dashboard → **Workers & Pages → Create → Import a repository**.
-   Connect GitHub and pick `captainlabu-work/Indic-World`.
+1. **Create it.** Cloudflare dashboard → **Compute → Workers & Pages → Create application →
+   Import a repository**. Connect GitHub and pick `captainlabu-work/Indic-World`.
 2. **Fill in the settings:**
 
    | Setting | Value |
