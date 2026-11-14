@@ -81,14 +81,23 @@ These let sign-in and uploads work on the test address. indic.world itself is al
   npx wrangler deploy
   ```
 - **R2 bucket:** R2 → `indic-world-media` → **Settings → CORS policy → Edit**. Add
-  `https://indic-world.indicworld.workers.dev` to the existing `AllowedOrigins`; don't replace the
-  list. For reference, a complete policy looks like this:
+  `https://indic-world.indicworld.workers.dev` to the existing `AllowedOrigins` and change nothing
+  else. To see the current rules: `npx wrangler r2 bucket cors list indic-world-media`. As of
+  Nov 2026 the complete policy, with the test address added, is:
   ```json
   [
     {
-      "AllowedOrigins": ["https://indic.world", "https://www.indic.world", "https://indic-world.indicworld.workers.dev"],
-      "AllowedMethods": ["PUT", "GET", "HEAD"],
-      "AllowedHeaders": ["Content-Type"],
+      "AllowedOrigins": [
+        "https://indic.world",
+        "https://www.indic.world",
+        "https://indic-world.indicworld.workers.dev",
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:5174"
+      ],
+      "AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+      "AllowedHeaders": ["*"],
+      "ExposeHeaders": ["ETag"],
       "MaxAgeSeconds": 3600
     }
   ]
