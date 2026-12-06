@@ -41,18 +41,31 @@ This opens a browser window to authorize wrangler to use your Cloudflare account
 
 ### 3. Set the secrets
 
-You'll be prompted to paste each value — they're encrypted server-side and never leave Cloudflare.
+The Worker needs three secrets. They're encrypted by Cloudflare, and nobody can read them back, not even you.
+
+**The two R2 keys: use the script.** Create the token in the Cloudflare dashboard: **R2 → Manage API Tokens → Create Account API token**, with **Object Read & Write** on the `indic-world-media` bucket only. Cloudflare then shows three values: a Token value, an Access Key ID and a Secret Access Key. Copy only the **Token value** (it starts with `cfat_`) and run, from the repository folder:
 
 ```powershell
-npx wrangler secret put R2_ACCESS_KEY_ID
-# paste your Access Key ID, press Enter
-
-npx wrangler secret put R2_SECRET_ACCESS_KEY
-# paste your Secret Access Key, press Enter
-
-npx wrangler secret put R2_ENDPOINT
-# paste your endpoint URL (e.g. https://<account-id>.r2.cloudflarestorage.com), press Enter
+powershell -ExecutionPolicy Bypass -File worker\set-r2-keys.ps1
+# paste the Token value when asked, press Enter
 ```
+
+The script:
+- works out both keys from the Token value, as Cloudflare documents (Access Key ID = the token's id, Secret Access Key = the SHA-256 of the token value);
+- stores both keys;
+- prints only their lengths (32 and 64) and the secret names.
+
+This avoids the easy mistake of pasting one of the three values into the wrong slot.
+
+**The endpoint** only needs setting once:
+
+```powershell
+cd worker
+npx wrangler secret put R2_ENDPOINT
+# wait for "Enter a secret value", then paste https://<account-id>.r2.cloudflarestorage.com and press Enter
+```
+
+With `wrangler secret put`, run the command first and paste the value only when it asks for it. Never type the value after the command, and never paste keys into the *name* field in the dashboard.
 
 ### 4. Deploy
 
@@ -81,13 +94,25 @@ npm run tail
 
 Streams live logs from the deployed Worker.
 
-## Rotating secrets
+## Rotating the R2 keys
 
-If a secret leaks:
+If the keys leak or get lost:
+1. Create a new R2 token (see step 3).
+2. Run `worker\set-r2-keys.ps1` with its Token value.
+3. Check that an upload works.
+4. Delete the old token under **R2 → Manage API Tokens**.
 
-```powershell
-npx wrangler secret put R2_SECRET_ACCESS_KEY
-# enter the new value
-```
+The Worker uses the new keys from the next request on.
 
-The next request uses the new value automatically.
+## When uploads fail
+
+If R2 rejects an upload, its error reply has no CORS headers. So the browser console only shows
+*"blocked by CORS policy"* and the editor shows *"Failed to fetch"*.
+
+To see R2's real reason:
+1. Right-click the failing `…r2.cloudflarestorage.com/…` link in the console and copy it. It's valid for an hour.
+2. Send a `PUT` to it: `curl -s -X PUT -H "Content-Type: image/png" --data-binary "" "<link>"`.
+
+R2's reply then names the problem. For example, *"Credential access key has length 64, should be 32"* means the keys are in the wrong slots: run the script again.
+
+The part after `X-Amz-Credential=` in the link is the Access Key ID. When the keys are set correctly, it's 32 characters long.
